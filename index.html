@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rut AI</title>
+
+  <style>
+
+    * { box-sizing: border-box; }
+
+    body {
+
+      margin: 0;
+
+      font-family: Arial, sans-serif;
+
+      background: #0b1020;
+
+      color: white;
+
+      min-height: 100vh;
+
+      display: flex;
+
+      flex-direction: column;
+
+    }
+
+    header {
+
+      padding: 22px;
+
+      border-bottom: 1px solid #27304a;
+
+      font-size: 25px;
+
+      font-weight: bold;
+
+      color: #78aaff;
+
+    }
+
+    main {
+
+      width: 100%;
+
+      max-width: 750px;
+
+      margin: auto;
+
+      padding: 25px 18px;
+
+      flex: 1;
+
+    }
+
+    h1 { font-size: 34px; }
+
+    .welcome { color: #aab6d0; line-height: 1.6; }
+
+    #chat {
+
+      min-height: 260px;
+
+      margin: 25px 0;
+
+    }
+
+    .message {
+
+      padding: 13px 16px;
+
+      margin: 12px 0;
+
+      border-radius: 14px;
+
+      line-height: 1.5;
+
+      white-space: pre-wrap;
+
+    }
+
+    .user { background: #263d68; margin-left: 35px; }
+
+    .ai { background: #19243b; margin-right: 35px; }
+
+    .controls { display: flex; gap: 8px; }
+
+    input {
+
+      flex: 1;
+
+      min-width: 0;
+
+      padding: 15px;
+
+      border-radius: 12px;
+
+      border: 1px solid #354362;
+
+      background: #141d30;
+
+      color: white;
+
+      font-size: 16px;
+
+    }
+
+    button {
+
+      border: 0;
+
+      border-radius: 12px;
+
+      padding: 14px 18px;
+
+      background: #3979ed;
+
+      color: white;
+
+      font-weight: bold;
+
+    }
+
+    footer {
+
+      text-align: center;
+
+      padding: 20px;
+
+      color: #8491aa;
+
+      font-size: 12px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <header>✦ Rut AI</header>
+
+  <main>
+
+    <h1>Hello, welcome to Rut AI.</h1>
+
+    <p class="welcome">
+
+      Your personal AI assistant. Ask questions,
+
+      explore ideas and create something amazing.
+
+    </p>
+
+    <div id="chat">
+
+      <div class="message ai">
+
+        Hello! I am Rut AI. How can I help you today?
+
+      </div>
+
+    </div>
+
+    <div class="controls">
+
+      <input id="question" placeholder="Ask Rut AI anything...">
+
+      <button onclick="sendMessage()">Send</button>
+
+    </div>
+
+  </main>
+
+  <footer>Rut AI © 2026 · Built for everyone</footer>
+
+  <script>
+
+    function sendMessage() {
+
+      const input = document.getElementById("question");
+
+      const chat = document.getElementById("chat");
+
+      const value = input.value.trim();
+
+      if (!value) return;
+
+      const user = document.createElement("div");
+
+      user.className = "message user";
+
+      user.textContent = value;
+
+      chat.appendChild(user);
+
+      const reply = document.createElement("div");
+
+      reply.className = "message ai";
+
+      reply.textContent =
+
+        "Thank you for using Rut AI! The AI brain is not connected yet. We are building it step by step.";
+
+      chat.appendChild(reply);
+
+      input.value = "";
+
+    }
+
+  </script>
+
+</body>
+
+</html>
